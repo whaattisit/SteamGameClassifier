@@ -1,0 +1,9 @@
+comparison,A,B,F1 A − B (LR),verdict (LR),F1 A − B (NB),verdict (NB)
+TF-IDF instead of raw counts (unigrams),"TF-IDF, unigrams","BoW counts, unigrams",-0.005870637476067753,hurts,-0.012989730269203248,hurts
+binary presence instead of counts (unigrams),"BoW binary, unigrams","BoW counts, unigrams",-0.0002551572711748662,no real difference,0.0038726492465879225,helps
+adding bigrams to TF-IDF,"TF-IDF, 1-2 grams, 100k, keep n't","TF-IDF, unigrams",0.03512255864555214,helps,0.052213121877291435,helps
+keeping contractions (don't) vs default tokens,"TF-IDF, 1-2 grams, 100k, keep n't","TF-IDF, 1-2 grams, 100k (notebook 03)",0.0010124565419515896,no real difference,0.008197456921866575,helps
+standard stop list vs no stop list,"TF-IDF, 1-2 grams, 100k, standard stop list","TF-IDF, 1-2 grams, 100k, keep n't",-0.025518079223480594,hurts,-0.013249112496466098,hurts
+custom stop list (negations kept) vs no stop list,"TF-IDF, 1-2 grams, 100k, custom stop list","TF-IDF, 1-2 grams, 100k, keep n't",-0.009466430524960878,hurts,-0.0013947680922685723,no real difference
+custom stop list vs standard stop list,"TF-IDF, 1-2 grams, 100k, custom stop list","TF-IDF, 1-2 grams, 100k, standard stop list",0.016051648698519716,helps,0.011854344404197525,helps
+300k instead of 100k vocabulary,"TF-IDF, 1-2 grams, 300k, keep n't","TF-IDF, 1-2 grams, 100k, keep n't",0.00031087718062816627,no real difference,-0.009423430322957449,hurts
