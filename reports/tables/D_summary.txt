@@ -1,0 +1,9 @@
+1. Preprocessing: cleaning from notebook 01; tokenisation and stop words decided by validation -> TF-IDF, 1-2 grams, 100k (notebook 03).
+2. Representation: best BoW variant F1-macro 0.791 vs best TF-IDF 0.820; TF-IDF instead of raw counts (unigrams): hurts (-0.006); binary presence instead of counts (unigrams): no real difference (-0.000); adding bigrams to TF-IDF: helps (+0.035); keeping contractions (don't) vs default tokens: no real difference (+0.001); standard stop list vs no stop list: hurts (-0.026); custom stop list (negations kept) vs no stop list: hurts (-0.009); custom stop list vs standard stop list: helps (+0.016); 300k instead of 100k vocabulary: no real difference (+0.000).
+3. Cosine similarity: centroid similarity 0.800; 18.0% of validation reviews have an identical text in train; 1.0% of reviews with a frequent identical text carry the minority label (label noise).
+4. Validation F1-macro with tuned threshold: Nearest centroid 0.702, Complement NB 0.826, Logistic regression 0.846, Linear SVM 0.842; majority baseline 0.471. Final model by the declared rule: Logistic regression {'C_': 3.0}.
+5. Overfitting: train–validation gap +0.076 (large); learning curve 50%->100%: +0.008 validation F1-macro.
+6. Tabular features on top of text (validation): +0.010 F1-macro.
+7. Final text model Logistic regression on test: F1-macro 0.844 (95% CI 0.837–0.850), recall(neg) 0.721, precision(neg) 0.724, PR-AUC 0.780 vs no-skill 0.110.
+8. RQ1: YES — the 95% bootstrap interval of the gain is entirely above zero for both F1-macro and PR-AUC. Gain over the majority baseline: +0.373 F1-macro (95% CI +0.366 to +0.380).
+9. Errors: 6.1% of test reviews; hardest length group '> 100' words; strongest risk factor: negation present (risk ratio 2.37).
